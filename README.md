@@ -2,7 +2,9 @@
 
 An AI-powered web application that analyzes patient-doctor conversation transcripts to extract clinical data and find relevant clinical trials on ClinicalTrials.gov.
 
-**[Live Demo →](https://clinical-trial-matcher-kohl.vercel.app)** (backend: `https://clinical-trial-matcher.onrender.com`)
+**[Live Demo →](https://clinical-trial-matcher-kohl.vercel.app)**
+
+Note: The backend runs on Render's free tier and may take ~30 seconds to wake from cold start on first request. Subsequent requests run in ~30-45 seconds.
 
 ---
 
