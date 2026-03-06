@@ -2,7 +2,7 @@
 
 An AI-powered web application that analyzes patient-doctor conversation transcripts to extract clinical data and find relevant clinical trials on ClinicalTrials.gov.
 
-**[Live Demo →](YOUR_DEPLOYED_URL)**
+**[Live Demo →](https://clinical-trial-matcher-kohl.vercel.app)** (backend: `https://clinical-trial-matcher.onrender.com`)
 
 ---
 
@@ -154,42 +154,6 @@ Current outcome (latest run):
 - Haiku is materially faster for ranking latency
 - Haiku fails one ranking quality assertion in `tests/test_ranking.py`
 - So we keep Sonnet as the default ranking model for now
-
----
-
-## Production Deployment
-
-### Backend → Render
-
-1. Create a new **Web Service** on [Render](https://render.com)
-2. Connect your Git repository, point root directory to `backend/`
-3. Set runtime to **Docker**
-4. Add environment variables:
-   - `ANTHROPIC_API_KEY`
-   - `CORS_ORIGINS=["https://your-app.vercel.app"]`
-   - Optional model overrides:
-     - `ANTHROPIC_EXTRACTION_MODEL=claude-sonnet-4-20250514`
-     - `ANTHROPIC_RANKING_MODEL=claude-sonnet-4-20250514` (or a faster model for lower latency/cost)
-   - Optional reliability tuning:
-     - `ANTHROPIC_EXTRACTION_TIMEOUT_SECONDS=60`
-     - `ANTHROPIC_RANKING_TIMEOUT_SECONDS=90`
-     - `ANTHROPIC_MAX_RETRIES=2`
-   - Optional API hardening:
-     - `API_AUTH_ENABLED=true`
-     - `API_KEYS=["your-shared-api-key"]`
-     - `RATE_LIMIT_ENABLED=true`
-     - `RATE_LIMIT_REQUESTS=20`
-     - `RATE_LIMIT_WINDOW_SECONDS=60`
-5. Deploy
-
-### Frontend → Vercel
-
-1. Import your repository on [Vercel](https://vercel.com)
-2. Set root directory to `frontend/`
-3. Framework preset: **Vite**
-4. Add environment variable: `VITE_API_URL=https://your-render-service.onrender.com`
-5. Update `frontend/vercel.json` with your Render backend URL
-6. Deploy
 
 ---
 
