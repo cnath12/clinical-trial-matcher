@@ -111,9 +111,13 @@ The frontend runs at `http://localhost:5173` and automatically proxies `/api` re
 ### Quick Test
 
 1. Open `http://localhost:5173`
-2. Click **"Load Sample Transcript"** to load the bundled demo transcript
+2. Click **"Load Sample Transcript"** to load the bundled EGFR post-osimertinib progression demo transcript
 3. Click **"Find Matching Trials"**
 4. Wait ~15-30 seconds for the full pipeline to complete
+
+Notes:
+- The UI hides trials with relevance scores below 50 by default.
+- You can expand low-relevance results in the UI for debugging/comparison.
 
 ### Automated Testing
 
@@ -149,7 +153,7 @@ What it does:
 Current outcome (latest run):
 - Haiku is materially faster for ranking latency
 - Haiku fails one ranking quality assertion in `tests/test_ranking.py`
-- Recommendation: keep Sonnet as the default ranking model for now
+- So we keep Sonnet as the default ranking model for now
 
 ---
 
