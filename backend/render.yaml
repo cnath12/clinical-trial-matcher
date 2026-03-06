@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: clinical-trial-matcher-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
